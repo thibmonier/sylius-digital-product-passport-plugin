@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tmonier\SyliusDigitalProductPassportPlugin\Service\Battery;
 
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Tmonier\SyliusDigitalProductPassportPlugin\Entity\BatteryCategory;
 use Tmonier\SyliusDigitalProductPassportPlugin\Entity\BatteryProfile;
 
 /**
@@ -19,7 +20,7 @@ final readonly class BatteryScopeAdvisor
 
     public function warning(BatteryProfile $profile): ?string
     {
-        if ($profile->category === null || $profile->category->isPassportRequired()) {
+        if (!$profile->category instanceof BatteryCategory || $profile->category->isPassportRequired()) {
             return null;
         }
 

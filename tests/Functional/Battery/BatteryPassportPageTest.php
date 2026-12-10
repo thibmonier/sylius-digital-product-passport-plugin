@@ -24,9 +24,9 @@ final class BatteryPassportPageTest extends WebTestCase
 
     protected function setUp(): void
     {
-        $this->client = static::createClient();
+        $this->client = self::createClient();
         /** @var EntityManagerInterface $entityManager */
-        $entityManager = static::getContainer()->get('doctrine.orm.entity_manager');
+        $entityManager = self::getContainer()->get('doctrine.orm.entity_manager');
         $this->entityManager = $entityManager;
     }
 

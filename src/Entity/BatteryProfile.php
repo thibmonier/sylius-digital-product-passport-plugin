@@ -66,23 +66,23 @@ class BatteryProfile
     public ?float $carbonFootprintKgCo2ePerKwh = null;
 
     #[ORM\Column(name: 'recycled_cobalt_percent', type: Types::FLOAT, nullable: true)]
-    #[Assert\Range(min: 0, max: 100, notInRangeMessage: 'The percentage must be between {{ min }} and {{ max }}.')]
+    #[Assert\Range(notInRangeMessage: 'The percentage must be between {{ min }} and {{ max }}.', min: 0, max: 100)]
     public ?float $recycledCobaltPercent = null;
 
     #[ORM\Column(name: 'recycled_lithium_percent', type: Types::FLOAT, nullable: true)]
-    #[Assert\Range(min: 0, max: 100, notInRangeMessage: 'The percentage must be between {{ min }} and {{ max }}.')]
+    #[Assert\Range(notInRangeMessage: 'The percentage must be between {{ min }} and {{ max }}.', min: 0, max: 100)]
     public ?float $recycledLithiumPercent = null;
 
     #[ORM\Column(name: 'recycled_nickel_percent', type: Types::FLOAT, nullable: true)]
-    #[Assert\Range(min: 0, max: 100, notInRangeMessage: 'The percentage must be between {{ min }} and {{ max }}.')]
+    #[Assert\Range(notInRangeMessage: 'The percentage must be between {{ min }} and {{ max }}.', min: 0, max: 100)]
     public ?float $recycledNickelPercent = null;
 
     #[ORM\Column(name: 'recycled_lead_percent', type: Types::FLOAT, nullable: true)]
-    #[Assert\Range(min: 0, max: 100, notInRangeMessage: 'The percentage must be between {{ min }} and {{ max }}.')]
+    #[Assert\Range(notInRangeMessage: 'The percentage must be between {{ min }} and {{ max }}.', min: 0, max: 100)]
     public ?float $recycledLeadPercent = null;
 
     #[ORM\Column(name: 'renewable_share_percent', type: Types::FLOAT, nullable: true)]
-    #[Assert\Range(min: 0, max: 100, notInRangeMessage: 'The percentage must be between {{ min }} and {{ max }}.')]
+    #[Assert\Range(notInRangeMessage: 'The percentage must be between {{ min }} and {{ max }}.', min: 0, max: 100)]
     public ?float $renewableSharePercent = null;
 
     #[ORM\Column(name: 'cycle_life', type: Types::INTEGER, nullable: true)]
