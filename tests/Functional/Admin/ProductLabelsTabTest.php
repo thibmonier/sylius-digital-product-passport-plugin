@@ -27,8 +27,8 @@ final class ProductLabelsTabTest extends WebTestCase
 
     protected function setUp(): void
     {
-        $this->client = static::createClient();
-        $container = static::getContainer();
+        $this->client = self::createClient();
+        $container = self::getContainer();
         $this->entityManager = $container->get('doctrine.orm.entity_manager');
     }
 
@@ -49,7 +49,7 @@ final class ProductLabelsTabTest extends WebTestCase
 
     private function createProductVariantWithGtin(string $gtin): ProductVariant
     {
-        $channelRepository = static::getContainer()->get('sylius.repository.channel');
+        $channelRepository = self::getContainer()->get('sylius.repository.channel');
         $channel = $channelRepository->findOneBy([]);
 
         $product = new Product();

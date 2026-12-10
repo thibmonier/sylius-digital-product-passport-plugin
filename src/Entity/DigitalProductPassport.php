@@ -192,7 +192,7 @@ class DigitalProductPassport
     public function toJson(): string
     {
         $data = [
-            'schemaVersion' => $this->batteryProfile === null ? 1 : 2,
+            'schemaVersion' => $this->batteryProfile instanceof BatteryProfile ? 2 : 1,
             'productIdentifier' => $this->productIdentifier,
             'digitalLinkUri' => $this->digitalLinkUri,
             'originMaterials' => $this->originMaterials,
@@ -203,7 +203,7 @@ class DigitalProductPassport
             'updatedAt' => $this->updatedAt->format(\DateTimeInterface::ATOM),
         ];
 
-        if ($this->batteryProfile !== null) {
+        if ($this->batteryProfile instanceof BatteryProfile) {
             $data['battery'] = $this->batteryProfile->toArray();
         }
 
@@ -218,6 +218,6 @@ class DigitalProductPassport
         return $this->originMaterials !== null ||
             $this->recyclability !== null ||
             $this->repairability !== null ||
-            $this->batteryProfile !== null;
+            $this->batteryProfile instanceof BatteryProfile;
     }
 }

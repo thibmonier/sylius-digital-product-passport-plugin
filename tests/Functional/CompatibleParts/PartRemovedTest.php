@@ -30,14 +30,14 @@ final class PartRemovedTest extends WebTestCase
 
     protected function setUp(): void
     {
-        $this->client = static::createClient();
-        $container = static::getContainer();
+        $this->client = self::createClient();
+        $container = self::getContainer();
         $this->entityManager = $container->get('doctrine.orm.entity_manager');
     }
 
     private function createProductVariant(string $code, string $name, bool $enabled = true): ProductVariant
     {
-        $channelRepository = static::getContainer()->get('sylius.repository.channel');
+        $channelRepository = self::getContainer()->get('sylius.repository.channel');
         $channel = $channelRepository->findOneBy([]);
 
         $product = new Product();

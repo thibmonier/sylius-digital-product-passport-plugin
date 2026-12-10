@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tmonier\SyliusDigitalProductPassportPlugin\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Tmonier\SyliusDigitalProductPassportPlugin\Entity\BatteryProfile;
 use Tmonier\SyliusDigitalProductPassportPlugin\Entity\DigitalProductPassport;
 use Tmonier\SyliusDigitalProductPassportPlugin\Entity\PassportRevision;
 
@@ -46,7 +47,7 @@ final readonly class PassportRevisionService implements PassportRevisionServiceI
             'version' => $passport->getVersion(),
         ];
 
-        if ($passport->getBatteryProfile() !== null) {
+        if ($passport->getBatteryProfile() instanceof BatteryProfile) {
             $data['battery'] = $passport->getBatteryProfile()->toArray();
         }
 

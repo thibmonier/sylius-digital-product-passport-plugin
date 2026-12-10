@@ -31,8 +31,8 @@ final class EquipmentPassportBlockTest extends WebTestCase
 
     protected function setUp(): void
     {
-        $this->client = static::createClient();
-        $container = static::getContainer();
+        $this->client = self::createClient();
+        $container = self::getContainer();
         $entityManager = $container->get('doctrine.orm.entity_manager');
         \assert($entityManager instanceof EntityManagerInterface);
         $this->entityManager = $entityManager;
@@ -60,7 +60,7 @@ final class EquipmentPassportBlockTest extends WebTestCase
 
     private function createProductVariant(string $name): ProductVariant
     {
-        $channel = static::getContainer()->get('sylius.repository.channel')->findOneBy([]);
+        $channel = self::getContainer()->get('sylius.repository.channel')->findOneBy([]);
         \assert($channel instanceof ChannelInterface);
         $code = 'part-' . uniqid();
 
@@ -98,7 +98,7 @@ final class EquipmentPassportBlockTest extends WebTestCase
         $model->setCurrentLocale('en_US');
         $model->setFallbackLocale('en_US');
         $model->setName('Test Equipment Model');
-        if (null !== $compatiblePart) {
+        if ($compatiblePart instanceof ProductVariant) {
             $model->addCompatibleVariant($compatiblePart);
         }
 

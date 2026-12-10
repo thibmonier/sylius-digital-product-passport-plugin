@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace Tmonier\SyliusDigitalProductPassportPlugin\Service\CompatibleParts;
 
 use Sylius\Component\Core\Model\ProductVariantInterface;
+use Tmonier\SyliusCustomerAssetManagementPlugin\Entity\EquipmentModelInterface;
 use Tmonier\SyliusCustomerAssetManagementPlugin\Repository\EquipmentModelRepositoryInterface;
 use Tmonier\SyliusDigitalProductPassportPlugin\Entity\DigitalProductPassport;
 
-final class CompatiblePartsProvider
+final readonly class CompatiblePartsProvider
 {
     public function __construct(
-        private readonly ?EquipmentModelRepositoryInterface $equipmentModelRepository = null,
+        private ?EquipmentModelRepositoryInterface $equipmentModelRepository = null,
     ) {
     }
 
@@ -24,13 +25,13 @@ final class CompatiblePartsProvider
     {
         $modelCode = $passport->getEquipmentModelCode();
 
-        if ($modelCode === null || $this->equipmentModelRepository === null) {
+        if ($modelCode === null || !$this->equipmentModelRepository instanceof EquipmentModelRepositoryInterface) {
             return [];
         }
 
         $model = $this->equipmentModelRepository->findOneByCode($modelCode);
 
-        if ($model === null) {
+        if (!$model instanceof EquipmentModelInterface) {
             return [];
         }
 
