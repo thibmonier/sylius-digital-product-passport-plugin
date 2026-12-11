@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.4.1] - 2026-12-11
+
+### Changed
+- Internal modernisation with Rector (`Assert\Range` named arguments reordered, `instanceof` checks instead of `null` comparisons). No behaviour change.
+- Development only: PHPUnit 11.5, 12.5 and 13.4 are allowed besides 10.5.
+
 ## [0.4.0] - 2026-11-12
 
 ### Added
